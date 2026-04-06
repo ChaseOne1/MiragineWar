@@ -1,6 +1,8 @@
 /build/
 /tools/
-/bin/
+/bin/*
+!/bin/scripts/
+/bin/scripts/protocols/**
 /.cache/
 /.vscode/
 /.idea/

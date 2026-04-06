@@ -1,0 +1,3 @@
+return {
+    SDL_EVENT_WINDOW_RESIZED = 518,
+}
