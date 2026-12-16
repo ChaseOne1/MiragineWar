@@ -1,0 +1,9 @@
+[title]
+Anchor = "MiddleTop"
+Offset = {x = 0.0, y = 89.6}
+Size = {w = 561.5, h = 179.2}
+
+[login_dialog]
+Anchor = "MiddleCenter"
+Offset = {x = 0.0, y = 0.0}
+Size = {w = 590.2, h = 400.0}

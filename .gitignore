@@ -3,6 +3,17 @@
 /bin/*
 !/bin/scripts/
 /bin/scripts/protocols/**
+!/bin/resources/
+/bin/resources/*
+!/bin/resources/boot/
+/bin/resources/boot/*
+!/bin/resources/boot/*.toml
+!/bin/resources/soldiers_raw/
+/bin/resources/soldiers_raw/*
+!/bin/resources/soldiers_raw/*.toml
+!/bin/resources/text_style_raw/
+/bin/resources/text_style_raw/*
+!/bin/resources/text_style_raw/*.toml
 /.cache/
 /.vscode/
 /.idea/

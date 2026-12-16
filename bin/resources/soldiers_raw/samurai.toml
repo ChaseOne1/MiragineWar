@@ -1,0 +1,27 @@
+[Idle]
+width = 54
+height = 51
+count = 3
+pending = 0
+time = 1.0
+
+[Run]
+width = 53
+height = 51
+count = 6
+pending = 0
+time = 1.0
+
+[Attack]
+width = 78
+height = 77
+count = 6
+pending = 0
+time = 1.0
+
+[Die]
+width = 87
+height = 47
+count = 3
+pending = 0
+time = 1.0
