@@ -2,7 +2,6 @@ local UISprite <const>     = require("models.UISprite")
 local Message <const>      = require("models.Message")
 local Soldier <const>      = require("models.Soldier")
 local system <const>       = require("configs.system").MainMenuScene
-local user <const>         = require("configs.user")
 local language <const>     = require("configs.language_chs")
 local gameconst <const>    = require("constants.gameconst")
 local Sprite <const>       = require("models.Sprite")
@@ -16,6 +15,7 @@ local indices <const>      = require("constants.indices")
 local layouts <const>      = require("layouts.MainMenuScene")
 local matchmaking <const>  = require("protocols.MatchmakingService")
 local Match <const>        = require("models.Match")
+local Transform <const>    = require("builtin.components.Transform")
 
 local M = {}
 
@@ -31,7 +31,7 @@ function M.init()
         soldiers = {},
         buttons = {},
         ---@type string
-        player_name = user.game.name or string.format("Player@%d", Time.now_msec())
+        player_name = string.format("Player@%d", Time.game_start_time_sec())
     }
 
     M.draw_ground()
@@ -137,11 +137,12 @@ function M.spawn_soldiers()
         soldier:run({ x = system.soldiers_speed * (mirrored and 1 or -1), y = 0.0 })
         local dest <const> = system.soldiers_from_cx.min + system.soldiers_float_dest_length * math.random()
         Logic.new(soldier, function()
-            if (mirrored and soldier.transform.m_Position.x >= center.x - dest)
-                or (not mirrored and soldier.transform.m_Position.x <= center.x + dest) then
-                soldier:stop()
-                Timer.add_timer(0, function() Logic.remove(soldier) return false
-                end, false)
+            local transform = Transform.get(soldier)
+            if (mirrored and transform.m_Position.x >= center.x - dest)
+              or (not mirrored and transform.m_Position.x <= center.x + dest) then
+              soldier:stop()
+              Timer.add_timer(0, function() Logic.remove(soldier) return false
+              end, false)
             end
         end)
         table.insert(MainMenuScene.soldiers, soldier)

@@ -80,10 +80,10 @@ local M = {
 
     NetDefaultRpcConfig = function () end,
 
-    ---@alias Camp 0|1
+    ---@alias Camp 1|2
     Camp = {
-        RED = 0,
-        BLUE = 1,
+        RED = 1,
+        BLUE = 2,
     }
 
 }

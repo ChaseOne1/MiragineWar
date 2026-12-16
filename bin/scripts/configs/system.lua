@@ -24,7 +24,7 @@ return {
 
     MainMenuScene = {
         ground_size                = { hw = 64.0, hh = 128.0 },
-        soldiers_num               = 24,
+        soldiers_num               = 15,
         soldiers_speed             = 15.0,
 
         -- distance from map center

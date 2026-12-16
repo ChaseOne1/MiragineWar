@@ -9,7 +9,7 @@ local combat            = require("protocols.CombatService")
 local Message <const>   = require("models.Message")
 local UISprite <const> = require("models.UISprite")
 local UISoldier <const> = require("models.UISoldier")
-    local utils <const> = require("utils")
+local utils <const> = require("utils")
 
 ---@param match Match
 function M.init(match)
@@ -102,7 +102,6 @@ end
 local function MyFormationSpawnNotify(formation_list)
     local myself <const> = BattlefieldScene.match.myself
     for remote_id, soldier_idx in pairs(formation_list) do
-        print("my:", remote_id, soldier_idx)
         Soldier.new(gameconst.soldier_list[soldier_idx],
             gameconst.World.anchor.get_camp_home(myself.camp) or gameconst.World.anchor.center,
             remote_id, myself.camp
@@ -120,7 +119,6 @@ end
 local function OpponentFormationSpawnNotify(formation_list)
     local opponent <const> = BattlefieldScene.match.opponent
     for remote_id, soldier_idx in pairs(formation_list) do
-        print("opponent:", remote_id, soldier_idx)
         Soldier.new(gameconst.soldier_list[soldier_idx],
             gameconst.World.anchor.get_camp_home(opponent.camp) or gameconst.World.anchor.center,
             remote_id, opponent.camp
