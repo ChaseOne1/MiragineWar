@@ -27,6 +27,7 @@ srefl_class(app::comp::Texture,
         ctor(const std::shared_ptr<SDL_Texture>&, std::optional<SDL_FRect>)
         )
     fields(
+        field(&app::comp::Texture::m_pTexture),
         field(&app::comp::Texture::m_SrcFRect)
     )
 )

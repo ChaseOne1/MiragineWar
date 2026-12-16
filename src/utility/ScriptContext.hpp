@@ -35,10 +35,9 @@ namespace comp {
     }
 
     template <typename C>
-    static decltype(auto) LuaHas(sol::this_environment env, sol::stack_table entity)
+    static decltype(auto) LuaHas(sol::stack_table entity)
     {
-        const entt::registry& registry = *static_cast<sol::environment>(env).get<entt::registry*>(LUA_REGISTRY_KEY);
-        return registry.all_of<C>(entity.raw_get<entt::entity>("id"));
+        return utility::Registry::GetRegistry().all_of<C>(entity.raw_get<entt::entity>("id"));
     }
 
     template <typename Ctors, typename C>

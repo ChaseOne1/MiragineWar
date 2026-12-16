@@ -20,6 +20,8 @@ private:
     void ProcessSnapshot();
     void Interpolate();
 
+    void OnStatusCtrlPacket(const app::InboundPacket&);
+
 public:
     void Tick();
 };

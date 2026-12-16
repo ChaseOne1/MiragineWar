@@ -1,5 +1,6 @@
 ---@class Texture
 ---@field m_SrcFRect SDL_FRect|nil
+---@field m_pTexture any|nil
 local M = {}
 
 ---@param entity Entity

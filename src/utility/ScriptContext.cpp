@@ -1,6 +1,7 @@
 #include "ScriptContext.hpp"
 #include "ScriptTypes.hpp"
 
+#include "app/Component/AnimSeqFrames.hpp"
 #include "app/Component/Texture.hpp"
 #include "app/Component/Text.hpp"
 #include "app/Component/ZIndex.hpp"
@@ -183,13 +184,14 @@ void ScriptContext::RegisterComponents()
     RegisterComponent<UIClickable>();
     RegisterComponent<SoldierTag>();
     RegisterComponent<Synchronize>();
+    RegisterComponent<AnimSeqFrames>();
 }
 
-static decltype(auto) GenerateAnimCallback(app::comp::Texture& tex, app::AnimSeqFrames::ANIM lua_anim, const std::shared_ptr<app::AnimSeqFrames>& asf)
+static decltype(auto) GenerateAnimCallback(app::comp::Texture& tex, app::AnimSeqFrames::ANIM lua_anim, app::comp::AnimSeqFrames& asf)
 {
-    return app::comp::PreRender::RenderCallback_t([&tex, lua_anim, start = app::sys::Time::NowMSec(), &asf]() mutable {
-        const uint64_t passed = app::sys::Time::NowMSec() * asf->m_Info[lua_anim - 1].speed;
-        tex.m_SrcFRect->x = asf->m_Info[lua_anim - 1].GetFrameX(passed);
+    return app::comp::PreRender::RenderCallback_t([&tex, lua_anim, start = app::sys::Time::NowMSec(), asf]() mutable {
+        const uint64_t passed = app::sys::Time::NowMSec() * asf.m_Asf->m_Info[lua_anim - 1].speed;
+        tex.m_SrcFRect->x = asf.m_Asf->m_Info[lua_anim - 1].GetFrameX(passed);
     });
 }
 
